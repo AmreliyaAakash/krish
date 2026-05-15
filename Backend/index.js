@@ -49,9 +49,17 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/assignments', require('./Routes/AssignmentRoutes'));
 app.use('/api/fees', require('./Routes/FeeRoute'));
 
+if (!process.env.MONGO_URI) {
+    console.error("FATAL ERROR: MONGO_URI is not defined in .env file!");
+    process.exit(1);
+}
+
 mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log("MongoDB Connected..."))
-    .catch(err => console.log(err));
+    .then(() => console.log("✅ DATABASE CONNECTED SUCCESSFULLY"))
+    .catch(err => {
+        console.error("❌ DATABASE CONNECTION FAILED!");
+        console.error("Error Detail:", err.message);
+    });
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => console.log(`Server running on port ${PORT}`));

@@ -78,7 +78,8 @@ const Login = ({ forcedRole }) => {
 
       // --- SAVE TO SESSIONSTORAGE ---
       // Hum 'userInfo' key use kar rahe hain kyunki FacultySettings.jsx isi ko dhoond raha hai
-      sessionStorage.setItem("token", token); // Token ko alag se bhi store kar sakte hain agar zarurat ho
+      sessionStorage.setItem("token", token); 
+      localStorage.setItem("token", token); // Added for cross-tab persistence
       sessionStorage.setItem("userInfo", JSON.stringify(userData));
 
       // Success Toast

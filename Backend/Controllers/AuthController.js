@@ -17,17 +17,18 @@ exports.signup = async (req, res) => {
 
         // 2. Role-based Logic
         if (role === 'admin') {
-            if (secretKey !== process.env.ADMIN_SECRET) {
+            if (!secretKey || secretKey.trim() !== process.env.ADMIN_SECRET) {
+                console.log("DEBUG: Admin Secret Check Failed", { received: secretKey, expected: process.env.ADMIN_SECRET });
                 return res.status(403).json({ msg: "Invalid Secret Key for Admin" });
             }
             universityId = `ADM-${Math.floor(1000 + Math.random() * 9000)}`;
         } else if (role === 'hod') {
-            if (secretKey !== process.env.HOD_SECRET) {
+            if (!secretKey || secretKey.trim() !== process.env.HOD_SECRET) {
                 return res.status(403).json({ msg: "Invalid Secret Key for HOD" });
             }
             universityId = `HOD-${Math.floor(1000 + Math.random() * 9000)}`;
         } else if (role === 'teacher') {
-            if (secretKey !== process.env.TEACHER_SECRET) {
+            if (!secretKey || secretKey.trim() !== process.env.TEACHER_SECRET) {
                 return res.status(403).json({ msg: "Invalid Secret Key for Teacher" });
             }
             universityId = `TCH-${Math.floor(1000 + Math.random() * 9000)}`;

@@ -13,10 +13,13 @@ const protect = async (req, res, next) => {
           return res.status(401).json({ message: 'Invalid or missing token' });
       }
 
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      console.log("DEBUG: Verifying token:", token.substring(0, 10) + "...");
+      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
+      console.log("DEBUG: Token decoded:", decoded);
       
       // Yahan hum user ka pura data (including role) req.user mein save kar rahe hain
       req.user = await User.findById(decoded.id).select('-password');
+      console.log("DEBUG: User found:", req.user ? req.user.email : "NONE");
       
       if (!req.user) {
         return res.status(401).json({ message: 'User not found' });
@@ -24,7 +27,8 @@ const protect = async (req, res, next) => {
 
       next();
     } catch (error) {
-      res.status(401).json({ message: 'Not authorized, token failed', error: error.message });
+      console.error("DEBUG: Auth Middleware Error:", error.message);
+      return res.status(401).json({ msg: "Token verification failed" });
     }
   }
 

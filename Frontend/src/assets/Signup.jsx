@@ -81,7 +81,9 @@ const Signup = ({ forcedRole }) => {
       };
 
       // Save as 'userInfo' to match FacultySettings.jsx
-            sessionStorage.setItem("token", token); // Token ko alag se bhi store kar sakte hain agar zarurat ho
+            sessionStorage.setItem("token", token); 
+            localStorage.setItem("token", token); // Added for cross-tab persistence
+// Token ko alag se bhi store kar sakte hain agar zarurat ho
 
       sessionStorage.setItem("userInfo", JSON.stringify(userData));
 

@@ -2,6 +2,7 @@ import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./assets/Login";
 import Signup from "./assets/Signup";
+import { Toaster } from 'react-hot-toast';
 
 import Layout from "./pages/Layout";
 import Dashboard from "./pages/Dashboard";
@@ -46,6 +47,8 @@ function App() {
 //   return () => window.removeEventListener('beforeunload', handleTabClose);
 // }, []);
   return (
+    <>
+    <Toaster position="top-right" reverseOrder={false} />
     <Routes>
       <Route path="/" element={<Navigate to="/login" />} />
       <Route path="/login" element={<Login forcedRole="student" />} />
@@ -99,6 +102,7 @@ function App() {
       </Route>
 
     </Routes>
+    </>
   );
 }
 
